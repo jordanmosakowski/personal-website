@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import type { Section } from '../lib/sections';
+
+interface Props {
+  section: Section;
+  items: CollectionEntry<Section>[];
+  pictures?: boolean;
+  level?: 'h2' | 'h3';
+}
+const { section, items, pictures = false, level: Heading = 'h3' } = Astro.props;
+---
+<ul class:list={['entries', { pictures }]}>
+  {items.map(({ id, data }) => (
+    <li>
+      {pictures && data.images[0] ? (
+        <Image class="thumb" src={data.images[0].src} alt="" width={640} height={400} fit="cover" />
+      ) : (
+        <p class="when">{data.when}</p>
+      )}
+      <div>
+        <Heading><a href={`/${section}/${id}/`}>{data.title}</a></Heading>
+        {data.role && <p class="role">{data.role}</p>}
+        <p>{data.summary}</p>
+      </div>
+    </li>
+  ))}
+</ul>

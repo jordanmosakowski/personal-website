@@ -1,0 +1,47 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/public-sans';
+import '../styles.css';
+import { getImage } from 'astro:assets';
+import profile from '../assets/profile.jpeg';
+import { sections } from '../lib/sections';
+
+interface Props { title?: string; description?: string }
+const {
+  title,
+  description = 'Jordan Mosakowski works at ElevenLabs and was previously a forward deployed engineer at Palantir.',
+} = Astro.props;
+const path = Astro.url.pathname;
+const icon = await getImage({ src: profile, width: 96, height: 96, fit: 'cover', format: 'png' });
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | Jordan Mosakowski` : 'Jordan Mosakowski'}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(path, Astro.site)} />
+    <link rel="icon" type="image/png" href={icon.src} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="wordmark" href="/">Jordan Mosakowski</a>
+      <nav aria-label="Sections">
+        {Object.entries(sections).map(([key, s]) => (
+          <a href={`/${key}/`} aria-current={path.startsWith(`/${key}`) ? 'page' : undefined}>{s.label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <p>Get in touch</p>
+      <ul>
+        <li><a href="mailto:jordanmosakowski@gmail.com">jordanmosakowski@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/jordanmosakowski/" rel="me noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/jordanmosakowski" rel="me noopener">GitHub</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>

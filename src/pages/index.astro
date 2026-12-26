@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Trace from '../components/Trace.astro';
+import Entries from '../components/Entries.astro';
+import profile from '../assets/profile.jpeg';
+import { entries } from '../lib/sections';
+
+const work = await entries('professional');
+const projects = await entries('projects');
+const featured = ['jetstream', 'scu-schedule', 'inrix-hack-21', 'bell-schedule']
+  .map((id) => projects.find((p) => p.id === id)!);
+---
+<Base>
+  <section class="hero">
+    <div>
+      <h1>Hi, I’m Jordan. I work at ElevenLabs.</h1>
+      <p class="lede">
+        Before this I was a forward deployed engineer at Palantir, working with a public utilities
+        customer. I’m from Boulder, Colorado, and studied computer science and engineering at
+        Santa Clara University.
+      </p>
+    </div>
+    <Image class="portrait" src={profile} alt="Jordan Mosakowski at graduation" width={480} height={480} fit="cover" loading="eager" />
+  </section>
+
+  <Trace />
+
+  <section>
+    <h2>Experience</h2>
+    <Entries section="professional" items={work} />
+  </section>
+
+  <section>
+    <h2>Selected projects</h2>
+    <Entries section="projects" items={featured} pictures />
+    <p><a href="/projects/">See all projects</a></p>
+  </section>
+
+  <section>
+    <h2>School</h2>
+    <p>
+      B.S. in Computer Science and Engineering from Santa Clara University, June 2024, summa cum
+      laude, with minors in Mathematics and in Electrical and Computer Engineering. I was president
+      of the <a href="/leadership/acm/">ACM chapter</a> and vice president of
+      <a href="/leadership/ewb/">Engineers Without Borders</a>. My senior design project,
+      <a href="/classes/newcomer/">Newcomer</a>, ranked first in its session at the school’s design conference.
+    </p>
+  </section>
+</Base>
