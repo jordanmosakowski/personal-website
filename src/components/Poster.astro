@@ -1,0 +1,107 @@
+---
+/* Original wide artwork for the home page, drawn like old travel posters. */
+interface Props { name: 'colorado' | 'santaclara' | 'seattle' | 'now' | 'offclock' }
+const { name } = Astro.props;
+const pine = (x: number, y: number, s: number, fill: string) => (
+  { d: `M${x} ${y - 90 * s}l${22 * s} ${38 * s}h${-10 * s}l${22 * s} ${36 * s}h${-12 * s}l${20 * s} ${34 * s}h${-84 * s}l${20 * s} ${-34 * s}h${-12 * s}l${22 * s} ${-36 * s}h${-10 * s}Z`, fill }
+);
+const plane = 'M0 0c8-7 26-7 40-6L62-44h13L63-6h30l13-17h9L109 0l6 23h-9L93 6H63l12 38H62L40 6C26 7 8 7 0 0Z';
+const forest = (from: number, to: number, y: number, s: number, fill: string) =>
+  Array.from({ length: Math.ceil((to - from) / (46 * s)) }, (_, i) => pine(from + i * 46 * s, y + ((i * 37) % 30) * s, s * (0.75 + ((i * 13) % 5) / 10), fill));
+---
+<svg class="art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  {name === 'colorado' && (
+    <g>
+      <rect width="1440" height="900" fill="#f6d9a8" />
+      <rect width="1440" height="200" fill="#8fc0c4" /><rect y="200" width="1440" height="90" fill="#b9d3c4" /><rect y="290" width="1440" height="80" fill="#e3dcb8" />
+      <circle cx="1010" cy="330" r="120" fill="#f29c38" />
+      <path d="M0 560 190 360l90 80 170-190 150 170 90-70 160 190 150-150 120 110 150-180 170 200V900H0Z" fill="#6d86a6" />
+      <path d="M190 360l52 46-24-6-22 22-22-20-24 8ZM450 250l70 80-30-10-26 34-30-30-42 16ZM1270 320l64 75-30-12-24 30-26-28-34 14Z" fill="#fdf6e6" />
+      <path d="M0 640q240-120 460-30t420-40 560-20v350H0Z" fill="#3f6b5c" />
+      {/* the Flatirons: tilted sandstone slabs, long on one side and steep on the other */}
+      <path d="M-40 900 300 450q20-24 34 4l66 446Z" fill="#cd5b37" /><path d="M322 444l78 456h-90Z" fill="#8c3322" />
+      <path d="M240 900 590 370q22-28 38 4l112 526Z" fill="#b4472d" /><path d="M613 362l126 538H610Z" fill="#8c3322" />
+      <path d="M560 900 850 500q20-24 34 4l80 396Z" fill="#d86a42" /><path d="M872 494l92 406h-96Z" fill="#a23f28" />
+      <path d="M900 900 1250 470q22-26 40 4l150 270v156Z" fill="#c4512f" /><path d="M1275 462l165 282v156h-130Z" fill="#8c3322" />
+      <path d="M90 790l170-225M330 790l200-305M640 800l160-220M1010 790l190-235" stroke="#e8936a" stroke-width="9" stroke-linecap="round" />
+      <path d="M0 800q340-90 720 0t720-30v130H0Z" fill="#25463b" />
+      {forest(0, 330, 830, 1, '#1c372e').map((p) => <path {...p} />)}
+      {forest(640, 1000, 850, 0.8, '#1c372e').map((p) => <path {...p} />)}
+      {forest(1220, 1440, 860, 0.9, '#1c372e').map((p) => <path {...p} />)}
+      <g class="fly"><path d="M620 236H908" stroke="#fdf6e6" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round" /><path transform="translate(1040 236) scale(-1.1 1.1)" d={plane} fill="#fdf6e6" /></g>
+    </g>
+  )}
+  {name === 'santaclara' && (
+    <g>
+      <rect width="1440" height="900" fill="#f3b562" />
+      <rect width="1440" height="180" fill="#e2703f" /><rect y="180" width="1440" height="100" fill="#ea8a4a" />
+      <circle cx="420" cy="470" r="200" fill="#fbe3a2" />
+      <path d="M0 650q260-190 520-60t480-90 440 40v360H0Z" fill="#9a5a55" />
+      <path d="M0 730q300-110 700-20t740-60v250H0Z" fill="#6f7f45" />
+      {/* mission church */}
+      <path d="M930 760V520h90V390l60-55 60 55v130h50l55-60 55 60h60v240Z" fill="#f6ead0" />
+      <path d="M1005 395l75-70 75 70ZM1180 525l65-72 65 72ZM920 520h105v18H920ZM1360 520v18h-50v-18Z" fill="#a8322d" />
+      <path d="M1076 325v-50h8v50ZM1064 290h32v8h-32Z" fill="#7a2420" />
+      {[[1060, 420], [965, 600], [1225, 600], [1300, 600]].map(([x, y]) => <path d={`M${x} ${y + 70}v-46a20 20 0 0 1 40 0v46Z`} fill="#6b3b33" />)}
+      <path d="M1110 760V650a45 45 0 0 1 90 0v110Z" fill="#6b3b33" />
+      {[[180, 1], [300, 0.8], [760, 0.9], [1400, 1]].map(([x, s]) => (
+        <g transform={`translate(${x} 780) scale(${s})`}>
+          <path d="M0 40q-14-160 10-330" stroke="#3c2a25" stroke-width="18" fill="none" />
+          <path d="M10-290q-60-50-130 0 70-10 130 0-40-90-110-80 70 10 110 80 10-100 90-110-60 40-90 110 50-70 130-40-70 0-130 40 70-10 110 60-50-50-110-60Z" fill="#2f4a33" />
+        </g>
+      ))}
+      <path d="M0 790q400-50 800 0t640-10v120H0Z" fill="#3f5230" />
+    </g>
+  )}
+  {name === 'seattle' && (
+    <g>
+      <rect width="1440" height="900" fill="#bfe0e4" />
+      <rect width="1440" height="200" fill="#6fa9bf" /><rect y="200" width="1440" height="110" fill="#97c6d1" />
+      <path d="M520 640 880 260q40-34 80 0l90 100 50-30 340 310Z" fill="#7f97bd" />
+      <path d="M800 345l80-85q40-34 80 0l90 100-44 22-42-44-44 48-46-42-40 28Z" fill="#fdf9ef" />
+      <path d="M0 640h90V520h70v120h40V430h90v210h50V500h70v140h60V560h80v80h890v260H0Z" fill="#2f4668" />
+      <path transform="translate(270 150) scale(1 0.77)" d="M356 640l30-360h12l30 360M330 268q62-52 124 0-62 30-124 0ZM390 240v-90h4v90" fill="#1f2f4a" stroke="#1f2f4a" stroke-width="7" />
+      <path d="M0 690h1440v210H0Z" fill="#2c7c8c" />
+      {[730, 775, 825, 870].map((y, i) => <path d={`M${80 + i * 90} ${y}h170M${620 - i * 40} ${y + 18}h130M${1090 + i * 30} ${y + 4}h150`} stroke="#a9d8d8" stroke-width="7" stroke-linecap="round" />)}
+      {/* ferry */}
+      <path d="M760 760h330l-36 52H796Z" fill="#f6ead0" /><path d="M800 722h250v38H800Z" fill="#f6ead0" /><path d="M850 696h150v26H850Z" fill="#c4512f" /><path d="M820 732h210v14H820Z" fill="#2f4668" />
+      {forest(1120, 1440, 690, 0.9, '#213f37').map((p) => <path {...p} />)}
+    </g>
+  )}
+  {name === 'now' && (
+    <g>
+      <rect width="1440" height="900" fill="#1b2150" />
+      {Array.from({ length: 70 }, (_, i) => <circle cx={(i * 211) % 1440} cy={(i * 97) % 430} r={1 + (i % 3)} fill="#fdf6e6" />)}
+      {[470, 380, 295, 215].map((r, i) => <circle cx="1020" cy="560" r={r} fill={['#252e6b', '#2f3b88', '#3a4aa6', '#4a5cc4'][i]} />)}
+      <circle cx="1020" cy="560" r="135" fill="#fbe3a2" />
+      {[30, 70, 120, 180, 100, 220, 150, 80, 190, 130, 60, 24].map((h, i) => <rect x={748 + i * 48} y={540 - h / 2} width="22" height={h} rx="11" fill="#e2703f" />)}
+      <path d="M0 640 220 430 340 540 530 320 720 600 880 660 1160 680 1300 520 1440 610V900H0Z" fill="#131840" />
+      <path d="M530 320l64 80-30-12-22 30-28-28-36 14Z" fill="#8f9bd8" />
+      <path d="M0 760q340-130 720-20t720-50v210H0Z" fill="#0b0e2a" />
+      {forest(0, 620, 800, 0.9, '#060818').map((p) => <path {...p} />)}
+    </g>
+  )}
+  {name === 'offclock' && (
+    <g>
+      <rect width="1440" height="900" fill="#f6d9a8" />
+      <rect width="1440" height="230" fill="#d8583a" /><rect y="230" width="1440" height="100" fill="#ea8a4a" />
+      <circle cx="260" cy="420" r="130" fill="#fbe3a2" />
+      <g class="fly"><path d="M420 190H790" stroke="#fdf6e6" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round" /><path transform="translate(1010 190) scale(-1.8 1.8)" d={plane} fill="#fdf6e6" /></g>
+      <path d="M0 560q300-130 640-20t800-70v430H0Z" fill="#8c5a62" />
+      <path d="M0 640h1440v260H0Z" fill="#33323d" />
+      {Array.from({ length: 30 }, (_, i) => <path d={`M${i * 50} 640h50v26h-50Z`} fill={i % 2 ? '#fdf6e6' : '#c4332b'} />)}
+      {Array.from({ length: 30 }, (_, i) => <path d={`M${i * 50} 862h50v38h-50Z`} fill={i % 2 ? '#c4332b' : '#fdf6e6'} />)}
+      <path d="M0 830h420M560 830h200" stroke="#fdf6e6" stroke-width="6" stroke-dasharray="40 30" />
+      {/* open-wheel race car, side on */}
+      <g class="car" transform="translate(760 645)">
+        <path d="M-80 70h70M-130 110h100M-70 148h60" stroke="#fdf6e6" stroke-width="7" stroke-linecap="round" />
+        <path d="M20 40h70v22H70v58H48V62H20Z" fill="#15151c" />
+        <path d="M60 140l20-52 130-10 46-40h62l12 34 130 20 140 28 8 26H470l-10-16H210l-16 30H90Z" fill="#1f5fd0" />
+        <path d="M250 80l40-30h24l-10 30Z" fill="#15151c" /><circle cx="326" cy="58" r="20" fill="#f2c230" />
+        <path d="M296 78q40-40 84-2" stroke="#15151c" stroke-width="9" fill="none" />
+        <path d="M540 150h100v18H540ZM612 118h24v40h-24Z" fill="#15151c" />
+        {[150, 520].map((x) => <g><circle cx={x} cy="138" r="56" fill="#15151c" /><circle cx={x} cy="138" r="24" fill="#c9c9cf" /><circle cx={x} cy="138" r="42" fill="none" stroke="#c4332b" stroke-width="5" /></g>)}
+      </g>
+    </g>
+  )}
+</svg>

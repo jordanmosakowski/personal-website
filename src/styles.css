@@ -35,56 +35,38 @@ img { height: auto; display: block; }
 .masthead nav a[aria-current] { text-decoration-color: currentColor; }
 footer { display: flex; gap: 1.5rem; padding: 3rem var(--gutter); }
 
-/* ---------- Home: a sideways rail of panels ---------- */
-.home { background: var(--canvas); height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-.home main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.ticks { display: flex; justify-content: center; align-items: center; height: 2rem; }
-.ticks button { background: none; border: 0; padding: 0 0.3rem; cursor: pointer; display: flex; gap: 0.6rem; align-items: center; height: 2rem; }
-.ticks button::before, .ticks button::after { content: ''; width: 1px; height: 0.9rem; background: #aaa; }
-.ticks span { display: block; width: 1px; height: 0.9rem; background: #aaa; overflow: hidden; font-size: 0; transition: width 0.2s; }
-.ticks [aria-current='true'] span { width: 6.5rem; height: 1.4rem; background: var(--paper); border: 1px solid #aaa; font-size: 0.75rem; line-height: 1.3rem; }
-.rail { flex: 1; min-height: 0; display: flex; gap: 1.25rem; overflow-x: auto; overflow-y: hidden; padding: 1.5rem var(--gutter) 2rem; scrollbar-width: none; }
-.panel { position: relative; flex: 0 0 min(46rem, 80vw); background: var(--paper); overflow: hidden; container-type: size; }
-/* The section name sits bottom left and the whole panel is its link. */
-.panel h2:not(.sr) { position: absolute; inset: 0; z-index: 2; display: flex; margin: 0; font-size: min(15cqw, 24cqh); letter-spacing: -0.05em; }
-.panel h2 a { flex: 1; display: flex; align-items: flex-end; padding: 0 4cqw 2cqh; text-decoration: none; }
-.panel h2 a:focus-visible { outline-offset: -3px; }
+/* ---------- Home: a trail of posters ---------- */
+.home { background: #f4ead3; color: #22201c; }
+.stop { position: relative; height: max(100svh, 40rem); margin: 0 0.75rem 0.75rem; border: 0.6rem solid #f4ead3; outline: 2px solid #22201c; outline-offset: -0.6rem; overflow: hidden; scroll-margin-top: 0.75rem; }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.card { position: absolute; top: 2rem; left: 2rem; width: min(30rem, calc(100% - 4rem)); background: #f4ead3; border: 2px solid #22201c; box-shadow: 0.5rem 0.5rem 0 #22201c; padding: 1.25rem 1.5rem 0.5rem; }
+.card h1, .card h2 { font-family: 'Big Shoulders Variable', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; font-size: clamp(3.2rem, 8vw, 5.5rem); margin: 0 0 0.75rem; }
+.face { width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; border: 2px solid #22201c; margin-bottom: 0.75rem; }
+.card.intro h1 { font-size: clamp(3rem, 7vw, 5rem); }
+.go { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.go a { border: 2px solid #22201c; padding: 0.25rem 0.8rem; text-decoration: none; font-weight: 650; }
+.go a:hover { background: #22201c; color: #f4ead3; }
 
-.hello { flex-basis: min(70rem, 92vw); }
-.sun { position: absolute; width: min(90cqh, 52cqw); aspect-ratio: 1; right: -4cqw; top: 5cqh; border-radius: 50%; background: var(--yellow); padding: 3.5cqh; }
-.sun img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.huge { position: absolute; left: 4cqw; top: 6cqh; margin: 0; max-width: none; font-size: min(8cqw, 13cqh); line-height: 1.02; letter-spacing: -0.045em; pointer-events: none; }
-.huge span { display: block; }
-.huge span:nth-child(even) { padding-left: 1.1em; }
-.aside { position: absolute; left: 4cqw; bottom: 3cqh; max-width: 24rem; margin: 0; background: var(--paper); padding: 0.75rem 0.9rem 0.25rem 0; }
+.route { position: fixed; z-index: 6; right: 1.5rem; top: 50%; translate: 0 -50%; height: 20rem; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font: 800 0.95rem 'Big Shoulders Variable', sans-serif; letter-spacing: 0.06em; }
+.route::before { content: ''; position: absolute; right: -0.7rem; top: 0.6rem; bottom: 0.6rem; border-right: 3px dotted #22201c; }
+.route a { background: #f4ead3; border: 2px solid #22201c; padding: 0 0.4rem; margin-right: 0.2rem; text-decoration: none; }
+.route a[aria-current='true'] { background: #22201c; color: #f4ead3; }
+.jet { position: absolute; right: -1.35rem; top: calc(0.6rem + var(--at, 0) * (100% - 1.2rem)); translate: 0 -50%; rotate: 90deg; font-size: 1.5rem; line-height: 1; }
+.fly { animation: cruise 9s ease-in-out infinite alternate; }
+.car { translate: 0 0; }
+@keyframes cruise { to { translate: -60px -14px; } }
 
-.strips { display: flex; height: 72cqh; }
-.strips .scene { flex: 1; min-width: 0; height: 100%; transition: flex-grow 0.5s; }
-.mosaic { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; padding: 0.6rem; height: 72cqh; }
-.mosaic img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: left top; }
-.mosaic { grid-template-rows: repeat(2, minmax(0, 1fr)); }
-.leadership-panel { background: var(--orange); }
-.fan { display: flex; justify-content: center; align-items: center; height: 74cqh; }
-.fan figure { flex: 0 0 38cqw; margin: 0 -3cqw; background: var(--paper); padding: 1.2cqw 1.2cqw 5cqw; rotate: var(--r); box-shadow: 0 1rem 2rem #0003; transition: translate 0.3s, rotate 0.3s; }
-.leadership-panel:hover figure { translate: 0 -2cqh; rotate: calc(var(--r) * 1.6); }
-.fan img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
-.classes-panel { background: var(--blue); color: #fff; }
-.mini { padding: 6cqh 5cqw; font-size: min(2.8cqw, 3.6cqh); }
-.mini li { display: flex; justify-content: space-between; border-bottom: 1px solid #ffffff55; padding: 1.3cqh 0; }
-.contact-panel { flex-basis: min(36rem, 80vw); display: grid; grid-template-rows: repeat(3, 1fr); gap: 1px; background: var(--rule); }
-.contact-panel a { display: grid; place-items: center; background: var(--paper); font-size: min(11cqw, 9cqh); text-decoration: none; letter-spacing: -0.03em; }
-.contact-panel a:hover { background: var(--yellow); }
-
-@media (max-width: 45rem), (max-height: 30rem) {
-  .home { height: auto; overflow: visible; }
-  .ticks { display: none; }
-  .rail { flex-direction: column; overflow: visible; padding-top: 0; }
-  .panel { flex: none; height: 24rem; }
-  .hello { height: 40rem; }
-  .sun { width: 90cqw; right: -5cqw; top: auto; bottom: 8rem; }
-  .huge { font-size: 12cqw; top: 1.25rem; left: 1.25rem; }
-  .huge span:nth-child(even) { padding-left: 0.8em; }
-  .aside { left: 0; right: 0; bottom: 0; max-width: none; padding: 1rem 1.25rem 0.25rem; }
+/* Narrow screens: the card sits in the sky and the artwork gets its own band below. */
+#colorado { background: #8fc0c4; }
+#santaclara { background: #e2703f; }
+#seattle { background: #6fa9bf; }
+#now { background: #1b2150; }
+#offclock { background: #d8583a; }
+@media (max-width: 45rem) {
+  .stop { display: flex; flex-direction: column; justify-content: space-between; height: auto; min-height: max(100svh, 40rem); margin: 0 0.4rem 0.4rem; }
+  .card { position: relative; top: auto; left: auto; width: auto; margin: 0.75rem 1rem 0 0.75rem; z-index: 1; }
+  .art { position: static; order: 1; height: 20rem; flex: none; display: block; }
+  .route { display: none; }
 }
 
 /* ---------- Work: serif column beside changing artwork ---------- */
@@ -186,4 +168,4 @@ iframe { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--rule); border
 .back { margin-top: 3rem; }
 .plain main { padding: 3rem var(--gutter); }
 
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

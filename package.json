@@ -12,6 +12,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/big-shoulders": "^6.0.0",
     "@fontsource-variable/caveat": "^6.0.0",
     "@fontsource-variable/inter-tight": "^6.0.0",
     "@fontsource-variable/source-serif-4": "^6.0.0",

@@ -1,92 +1,89 @@
 ---
+import '@fontsource-variable/big-shoulders';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Scene from '../components/Scene.astro';
+import Poster from '../components/Poster.astro';
 import profile from '../assets/profile.jpeg';
-import { entries } from '../lib/sections';
 
-const projects = await entries('projects');
-const leadership = await entries('leadership');
-const classes = await entries('classes');
-const shots = ['inrix-hack-21', 'puzzle-hack', 'jetstream', 'voluntarius'].map((id) => projects.find((p) => p.id === id)!.data.images[0]);
-const snaps = leadership.map((l) => l.data.images[0]);
-const panels = ['Hello', 'Work', 'Projects', 'Leadership', 'Classes', 'Contact'];
+const stops = [
+  { id: 'colorado', code: 'DEN', label: 'Colorado' },
+  { id: 'santaclara', code: 'SJC', label: 'Santa Clara' },
+  { id: 'seattle', code: 'SEA', label: 'Seattle' },
+  { id: 'now', code: 'NOW', label: 'ElevenLabs' },
+  { id: 'offclock', code: 'OFF', label: 'Off the clock' },
+] as const;
 ---
 <Base page="home">
-  <h1 class="sr">Jordan Mosakowski</h1>
-  <div class="ticks" role="group" aria-label="Jump to panel">
-    {panels.map((label, i) => <button type="button" data-to={i} aria-label={label}><span>{label}</span></button>)}
-  </div>
-  <div class="rail" tabindex="0" aria-label="Panels, scroll sideways">
-    <section class="panel hello">
-      <div class="sun"><Image src={profile} alt="Jordan Mosakowski" width={800} height={800} fit="cover" loading="eager" /></div>
-      <p class="huge">
-        <span>Jordan</span>
-        <span>Mosakowski</span>
-        <span>works at</span>
-        <span>ElevenLabs</span>
+  <nav class="route" aria-label="Stops">
+    <span class="jet" aria-hidden="true">✈</span>
+    {stops.map((s) => <a href={`#${s.id}`} aria-label={s.label}>{s.code}</a>)}
+  </nav>
+
+  <section id="colorado" class="stop">
+    <Poster name="colorado" />
+    <div class="card intro">
+      <Image class="face" src={profile} alt="" width={192} height={192} fit="cover" loading="eager" />
+      <h1>Jordan Mosakowski</h1>
+      <p>Software engineer on the Workspaces team at ElevenLabs.</p>
+      <p>I’m from Boulder, where I built robots at Monarch High School and interned at Lockheed Martin.</p>
+      <p class="go"><a href="/leadership/monarch-robotics/">Monarch Robotics</a> <a href="/professional/lockheed/">Lockheed Martin</a></p>
+    </div>
+  </section>
+
+  <section id="santaclara" class="stop">
+    <Poster name="santaclara" />
+    <div class="card">
+      <h2>Santa Clara</h2>
+      <p>Computer science and engineering, class of 2024. I ran the ACM chapter, helped lead Engineers Without Borders and built a lot of side projects.</p>
+      <p class="go"><a href="/projects/">Projects</a> <a href="/leadership/">Leadership</a> <a href="/classes/">Classes</a></p>
+    </div>
+  </section>
+
+  <section id="seattle" class="stop">
+    <Poster name="seattle" />
+    <div class="card">
+      <h2>Seattle</h2>
+      <p>Internships at INRIX and Amazon, then Palantir as a forward deployed engineer working with a public utilities customer.</p>
+      <p class="go"><a href="/professional/inrix/">INRIX</a> <a href="/professional/amazon/">Amazon</a> <a href="/professional/palantir/">Palantir</a></p>
+    </div>
+  </section>
+
+  <section id="now" class="stop">
+    <Poster name="now" />
+    <div class="card">
+      <h2>ElevenLabs</h2>
+      <p>Since January 2026 I’ve been a software engineer on the Workspaces team.</p>
+      <p class="go"><a href="/professional/">All my work</a></p>
+    </div>
+  </section>
+
+  <section id="offclock" class="stop">
+    <Poster name="offclock" />
+    <div class="card">
+      <h2>Off the clock</h2>
+      <p>Formula 1 and aviation. If it’s very fast or it flies, I want to hear about it.</p>
+      <p class="go">
+        <a href="mailto:jordanmosakowski@gmail.com">Email me</a>
+        <a href="https://github.com/jordanmosakowski" rel="me noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jordanmosakowski/" rel="me noopener">LinkedIn</a>
       </p>
-      <p class="aside">Before this: forward deployed engineer at Palantir, working with a public utilities customer. From Boulder, Colorado.</p>
-    </section>
+    </div>
+  </section>
 
-    <section class="panel work-panel">
-      <h2><a href="/professional/">Work</a></h2>
-      <div class="strips">
-        {['lockheed', 'inrix', 'amazon', 'palantir', 'elevenlabs'].map((n) => <Scene name={n} />)}
-      </div>
-    </section>
-
-    <section class="panel projects-panel">
-      <h2><a href="/projects/">Projects</a></h2>
-      <div class="mosaic">{shots.map((s) => <Image src={s.src} alt="" width={640} height={440} fit="cover" />)}</div>
-    </section>
-
-    <section class="panel leadership-panel">
-      <h2><a href="/leadership/">Leadership</a></h2>
-      <div class="fan">
-        {snaps.map((s, i) => <figure style={`--r:${[-9, 3, 11][i]}deg`}><Image src={s.src} alt="" width={520} height={420} fit="cover" /></figure>)}
-      </div>
-    </section>
-
-    <section class="panel classes-panel">
-      <h2><a href="/classes/">Classes</a></h2>
-      <ul class="mini">{classes.map((c) => <li><span>{c.data.title.split(' (')[0]}</span><span>{c.data.sort.slice(0, 4)}</span></li>)}</ul>
-    </section>
-
-    <section class="panel contact-panel">
-      <h2 class="sr">Contact</h2>
-      <a href="mailto:jordanmosakowski@gmail.com">Email</a>
-      <a href="https://github.com/jordanmosakowski" rel="me noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/jordanmosakowski/" rel="me noopener">LinkedIn</a>
-    </section>
-  </div>
   <script>
-    const rail = document.querySelector<HTMLElement>('.rail')!;
-    const panels = [...rail.querySelectorAll<HTMLElement>('.panel')];
-    const ticks = [...document.querySelectorAll<HTMLButtonElement>('.ticks button')];
-    const sideways = () => rail.scrollWidth > rail.clientWidth + 1;
-    const left = (p: HTMLElement) => p.offsetLeft - (rail.clientWidth - p.offsetWidth) / 2;
-
-    // A normal mouse wheel moves the rail sideways.
-    addEventListener('wheel', (e) => {
-      if (!sideways() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      e.preventDefault();
-      rail.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 32 : 1);
-    }, { passive: false });
-
-    function mark() {
-      const mid = rail.scrollLeft + rail.clientWidth / 2;
-      let best = 0;
-      panels.forEach((p, i) => {
-        const d = Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid);
-        if (d < Math.abs(panels[best].offsetLeft + panels[best].offsetWidth / 2 - mid)) best = i;
-      });
-      if (rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2) best = panels.length - 1;
-      ticks.forEach((t, i) => t.setAttribute('aria-current', String(i === best)));
+    const route = document.querySelector<HTMLElement>('.route')!;
+    const stops = [...document.querySelectorAll<HTMLElement>('.stop')];
+    const links = [...route.querySelectorAll('a')];
+    // The little plane flies down the route as you scroll.
+    function fly() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      route.style.setProperty('--at', String(max > 0 ? Math.min(1, scrollY / max) : 0));
+      let here = 0;
+      stops.forEach((s, i) => s.getBoundingClientRect().top < innerHeight / 2 && (here = i));
+      links.forEach((a, i) => a.setAttribute('aria-current', String(i === here)));
     }
-    ticks.forEach((t, i) => t.addEventListener('click', () => rail.scrollTo({ left: left(panels[i]), behavior: 'smooth' })));
-    rail.addEventListener('scroll', mark, { passive: true });
-    addEventListener('resize', mark);
-    mark();
+    addEventListener('scroll', fly, { passive: true });
+    addEventListener('resize', fly);
+    fly();
   </script>
 </Base>
