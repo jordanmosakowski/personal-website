@@ -1,15 +1,17 @@
 ---
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/public-sans';
+import '@fontsource-variable/inter-tight';
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/caveat';
 import '../styles.css';
 import { getImage } from 'astro:assets';
 import profile from '../assets/profile.jpeg';
 import { sections } from '../lib/sections';
 
-interface Props { title?: string; description?: string }
+interface Props { title?: string; description?: string; page?: string }
 const {
   title,
   description = 'Jordan Mosakowski works at ElevenLabs and was previously a forward deployed engineer at Palantir.',
+  page = 'plain',
 } = Astro.props;
 const path = Astro.url.pathname;
 const icon = await getImage({ src: profile, width: 96, height: 96, fit: 'cover', format: 'png' });
@@ -24,7 +26,7 @@ const icon = await getImage({ src: profile, width: 96, height: 96, fit: 'cover',
     <link rel="canonical" href={new URL(path, Astro.site)} />
     <link rel="icon" type="image/png" href={icon.src} />
   </head>
-  <body>
+  <body class={page}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
       <a class="wordmark" href="/">Jordan Mosakowski</a>
@@ -35,13 +37,12 @@ const icon = await getImage({ src: profile, width: 96, height: 96, fit: 'cover',
       </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer>
-      <p>Get in touch</p>
-      <ul>
-        <li><a href="mailto:jordanmosakowski@gmail.com">jordanmosakowski@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/jordanmosakowski/" rel="me noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/jordanmosakowski" rel="me noopener">GitHub</a></li>
-      </ul>
-    </footer>
+    {page !== 'home' && (
+      <footer>
+        <a href="mailto:jordanmosakowski@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/jordanmosakowski/" rel="me noopener">LinkedIn</a>
+        <a href="https://github.com/jordanmosakowski" rel="me noopener">GitHub</a>
+      </footer>
+    )}
   </body>
 </html>

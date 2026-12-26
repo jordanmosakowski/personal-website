@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { entries } from '../../lib/sections';
+const items = await entries('projects');
+const flat = ['#ffef00', '#ff5500', '#1a2bff', '#111111'];
+let n = 0;
+---
+<Base title="Projects and hackathons" page="gallery">
+  <h1>Projects and hackathons</h1>
+  <ul class="wall">
+    {items.map(({ id, data }) => (
+      <li>
+        {data.images[0] ? (
+          <Image src={data.images[0].src} alt="" width={Math.min(720, data.images[0].src.width)} />
+        ) : (
+          <div class="poster" style={`--c:${flat[n++ % flat.length]}`} aria-hidden="true">{data.title}</div>
+        )}
+        <div class="label">
+          <h2><a href={`/projects/${id}/`}>{data.title}</a></h2>
+          <span>{data.when}</span>
+        </div>
+        <p>{data.summary}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

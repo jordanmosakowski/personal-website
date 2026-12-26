@@ -10,4 +10,4 @@ npm run build   # output in dist/
 
 Each entry is a folder in `src/content/<section>/` holding an `index.md` and its images.
 PDFs and videos go in `public/<section>/<entry>/`.
-The home page timeline is defined in `src/components/Trace.astro`.
+Each section has its own index page in `src/pages/`. The job artwork is in `src/components/Scene.astro`.
