@@ -1,5 +1,5 @@
 ---
-/* The work from one stop on the home page, as a row of cards. */
+/* The work from one stop on the home page: a row of cards inside its poster. */
 import { Image } from 'astro:assets';
 import Scene from './Scene.astro';
 import { entries, type Section } from '../lib/sections';
@@ -8,10 +8,8 @@ interface Props {
   title: string;
   /** "section/id", newest first. */
   items: string[];
-  /** Sit inside the poster instead of under it. */
-  docked?: boolean;
 }
-const { title, items, docked = false } = Astro.props;
+const { title, items } = Astro.props;
 const flat = ['#c4512f', '#2c7c8c', '#f29c38', '#3f6b5c', '#2f4668'];
 const cards = await Promise.all(
   items.map(async (path) => {
@@ -23,8 +21,12 @@ const cards = await Promise.all(
 );
 let n = 0;
 ---
-<div class:list={['shelf', { dock: docked }]}>
-  <h3 class:list={{ sr: docked }}>{title}</h3>
+<div class="shelf">
+  <h3 class="sr">{title}</h3>
+  <div class="arrows" hidden>
+    <button type="button" data-step="-1" aria-label={`Scroll back: ${title}`}>←</button>
+    <button type="button" data-step="1" aria-label={`Scroll on: ${title}`}>→</button>
+  </div>
   <ul>
     {cards.map(({ section, id, data }) => (
       <li>
@@ -44,3 +46,21 @@ let n = 0;
     ))}
   </ul>
 </div>
+<script>
+  // Arrow buttons appear only when a row has more cards than fit.
+  document.querySelectorAll<HTMLElement>('.shelf').forEach((shelf) => {
+    const row = shelf.querySelector('ul')!;
+    const arrows = shelf.querySelector<HTMLElement>('.arrows')!;
+    const [back, on] = arrows.querySelectorAll('button');
+    function update() {
+      arrows.hidden = row.scrollWidth <= row.clientWidth + 8;
+      back.disabled = row.scrollLeft <= 8;
+      on.disabled = row.scrollLeft >= row.scrollWidth - row.clientWidth - 8;
+    }
+    [back, on].forEach((b) =>
+      b.addEventListener('click', () => row.scrollBy({ left: Number(b.dataset.step) * row.clientWidth * 0.9, behavior: 'smooth' })),
+    );
+    row.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(row);
+  });
+</script>
