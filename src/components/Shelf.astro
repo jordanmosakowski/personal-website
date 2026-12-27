@@ -1,0 +1,44 @@
+---
+/* The work from one stop on the home page, as a row of cards. */
+import { Image } from 'astro:assets';
+import Scene from './Scene.astro';
+import { entries, type Section } from '../lib/sections';
+
+interface Props {
+  title: string;
+  /** "section/id", newest first. */
+  items: string[];
+}
+const { title, items } = Astro.props;
+const flat = ['#c4512f', '#2c7c8c', '#f29c38', '#3f6b5c', '#2f4668'];
+const cards = await Promise.all(
+  items.map(async (path) => {
+    const [section, id] = path.split('/') as [Section, string];
+    const entry = (await entries(section)).find((e) => e.id === id);
+    if (!entry) throw new Error(`No entry ${path}`);
+    return { section, id, data: entry.data };
+  }),
+);
+let n = 0;
+---
+<div class="shelf">
+  <h3>{title}</h3>
+  <ul>
+    {cards.map(({ section, id, data }) => (
+      <li>
+        <div class="thumb">
+          {data.images[0] ? (
+            <Image src={data.images[0].src} alt="" width={Math.min(640, data.images[0].src.width)} />
+          ) : section === 'professional' ? (
+            <Scene name={id} />
+          ) : (
+            <span style={`--c:${flat[n++ % flat.length]}`} aria-hidden="true">{data.title.split(' (')[0]}</span>
+          )}
+        </div>
+        <h4><a href={`/${section}/${id}/`}>{data.title}</a></h4>
+        <p class="when">{data.when}</p>
+        <p>{data.summary}</p>
+      </li>
+    ))}
+  </ul>
+</div>

@@ -37,7 +37,8 @@ footer { display: flex; gap: 1.5rem; padding: 3rem var(--gutter); }
 
 /* ---------- Home: a trail of posters ---------- */
 .home { background: #f4ead3; color: #22201c; }
-.stop { position: relative; height: max(100svh, 40rem); margin: 0 0.75rem 0.75rem; border: 0.6rem solid #f4ead3; outline: 2px solid #22201c; outline-offset: -0.6rem; overflow: hidden; scroll-margin-top: 0.75rem; }
+.stop { position: relative; height: max(100svh, 40rem); margin: 0 0.75rem 0.75rem; border: 0.6rem solid #f4ead3; outline: 2px solid #22201c; outline-offset: -0.6rem; overflow: hidden; }
+.era { scroll-margin-top: 0.75rem; }
 .art { position: absolute; inset: 0; width: 100%; height: 100%; }
 .card { position: absolute; top: 2rem; left: 2rem; width: min(30rem, calc(100% - 4rem)); background: #f4ead3; border: 2px solid #22201c; box-shadow: 0.5rem 0.5rem 0 #22201c; padding: 1.25rem 1.5rem 0.5rem; }
 .card h1, .card h2 { font-family: 'Big Shoulders Variable', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; font-size: clamp(3.2rem, 8vw, 5.5rem); margin: 0 0 0.75rem; }
@@ -46,6 +47,20 @@ footer { display: flex; gap: 1.5rem; padding: 3rem var(--gutter); }
 .go { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .go a { border: 2px solid #22201c; padding: 0.25rem 0.8rem; text-decoration: none; font-weight: 650; }
 .go a:hover { background: #22201c; color: #f4ead3; }
+
+.shelf { padding: 2rem 7rem 2rem var(--gutter); }
+.shelf h3 { font: 900 clamp(2rem, 5vw, 3rem)/1 'Big Shoulders Variable', sans-serif; text-transform: uppercase; margin: 0 0 1.25rem; }
+.shelf ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr)); gap: 1.5rem; }
+.shelf li { position: relative; border: 2px solid #22201c; background: #fbf5e6; box-shadow: 0.35rem 0.35rem 0 #22201c; transition: translate 0.2s, box-shadow 0.2s; }
+.shelf li:hover, .shelf li:focus-within { translate: -2px -2px; box-shadow: 0.6rem 0.6rem 0 #22201c; }
+.thumb { aspect-ratio: 16 / 10; border-bottom: 2px solid #22201c; overflow: hidden; }
+.thumb img, .thumb .scene { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.thumb span { display: flex; align-items: flex-end; height: 100%; padding: 0.75rem; background: var(--c); color: #fbf5e6; font: 900 2.2rem/0.9 'Big Shoulders Variable', sans-serif; text-transform: uppercase; }
+.shelf h4 { font-size: 1.15rem; line-height: 1.25; margin: 0.8rem 1rem 0.1rem; }
+.shelf h4 a { text-decoration: none; }
+.shelf h4 a::after { content: ''; position: absolute; inset: 0; }
+.shelf p { margin: 0 1rem 1rem; font-size: 0.95rem; }
+.shelf p.when { margin-bottom: 0.4rem; font-size: 0.82rem; color: #6a6459; }
 
 .route { position: fixed; z-index: 6; right: 1.5rem; top: 50%; translate: 0 -50%; height: 20rem; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font: 800 0.95rem 'Big Shoulders Variable', sans-serif; letter-spacing: 0.06em; }
 .route::before { content: ''; position: absolute; right: -0.7rem; top: 0.6rem; bottom: 0.6rem; border-right: 3px dotted #22201c; }
@@ -57,16 +72,17 @@ footer { display: flex; gap: 1.5rem; padding: 3rem var(--gutter); }
 @keyframes cruise { to { translate: -60px -14px; } }
 
 /* Narrow screens: the card sits in the sky and the artwork gets its own band below. */
-#colorado { background: #8fc0c4; }
-#santaclara { background: #e2703f; }
-#seattle { background: #6fa9bf; }
-#now { background: #1b2150; }
-#offclock { background: #d8583a; }
+#colorado .stop { background: #8fc0c4; }
+#santaclara .stop { background: #e2703f; }
+#seattle .stop { background: #6fa9bf; }
+#now .stop { background: #1b2150; }
+#offclock .stop { background: #d8583a; }
 @media (max-width: 45rem) {
   .stop { display: flex; flex-direction: column; justify-content: space-between; height: auto; min-height: max(100svh, 40rem); margin: 0 0.4rem 0.4rem; }
   .card { position: relative; top: auto; left: auto; width: auto; margin: 0.75rem 1rem 0 0.75rem; z-index: 1; }
   .art { position: static; order: 1; height: 20rem; flex: none; display: block; }
   .route { display: none; }
+  .shelf { padding: 1.5rem 1rem; }
 }
 
 /* ---------- Work: serif column beside changing artwork ---------- */

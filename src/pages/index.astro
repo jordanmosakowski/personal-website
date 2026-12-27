@@ -3,13 +3,15 @@ import '@fontsource-variable/big-shoulders';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Poster from '../components/Poster.astro';
+import Shelf from '../components/Shelf.astro';
 import profile from '../assets/profile.jpeg';
 
+// Newest first, so scrolling goes back in time.
 const stops = [
-  { id: 'colorado', code: 'DEN', label: 'Colorado' },
-  { id: 'santaclara', code: 'SJC', label: 'Santa Clara' },
-  { id: 'seattle', code: 'SEA', label: 'Seattle' },
   { id: 'now', code: 'NOW', label: 'ElevenLabs' },
+  { id: 'seattle', code: 'SEA', label: 'Seattle' },
+  { id: 'santaclara', code: 'SJC', label: 'Santa Clara' },
+  { id: 'colorado', code: 'DEN', label: 'Colorado' },
   { id: 'offclock', code: 'OFF', label: 'Off the clock' },
 ] as const;
 ---
@@ -19,46 +21,57 @@ const stops = [
     {stops.map((s) => <a href={`#${s.id}`} aria-label={s.label}>{s.code}</a>)}
   </nav>
 
-  <section id="colorado" class="stop">
-    <Poster name="colorado" />
-    <div class="card intro">
-      <Image class="face" src={profile} alt="" width={192} height={192} fit="cover" loading="eager" />
-      <h1>Jordan Mosakowski</h1>
-      <p>Software engineer on the Workspaces team at ElevenLabs.</p>
-      <p>I’m from Boulder, where I built robots at Monarch High School and interned at Lockheed Martin.</p>
-      <p class="go"><a href="/leadership/monarch-robotics/">Monarch Robotics</a> <a href="/professional/lockheed/">Lockheed Martin</a></p>
+  <section id="now" class="era">
+    <div class="stop">
+      <Poster name="now" />
+      <div class="card intro">
+        <Image class="face" src={profile} alt="" width={192} height={192} fit="cover" loading="eager" />
+        <h1>Jordan Mosakowski</h1>
+        <p>Software engineer on the Workspaces team at ElevenLabs since January 2026.</p>
+        <p>Scroll down to go back in time.</p>
+        <p class="go"><a href="/professional/elevenlabs/">ElevenLabs</a> <a href="/professional/">All my work</a></p>
+      </div>
     </div>
   </section>
 
-  <section id="santaclara" class="stop">
-    <Poster name="santaclara" />
-    <div class="card">
-      <h2>Santa Clara</h2>
-      <p>Computer science and engineering, class of 2024. I ran the ACM chapter, helped lead Engineers Without Borders and built a lot of side projects.</p>
-      <p class="go"><a href="/projects/">Projects</a> <a href="/leadership/">Leadership</a> <a href="/classes/">Classes</a></p>
+  <section id="seattle" class="era">
+    <div class="stop">
+      <Poster name="seattle" />
+      <div class="card">
+        <h2>Seattle</h2>
+        <p>Palantir as a forward deployed engineer working with a public utilities customer, and before that internships at Amazon and INRIX.</p>
+      </div>
     </div>
+    <Shelf title="From Seattle" items={['professional/palantir', 'professional/amazon', 'professional/inrix']} />
   </section>
 
-  <section id="seattle" class="stop">
-    <Poster name="seattle" />
-    <div class="card">
-      <h2>Seattle</h2>
-      <p>Internships at INRIX and Amazon, then Palantir as a forward deployed engineer working with a public utilities customer.</p>
-      <p class="go"><a href="/professional/inrix/">INRIX</a> <a href="/professional/amazon/">Amazon</a> <a href="/professional/palantir/">Palantir</a></p>
+  <section id="santaclara" class="era">
+    <div class="stop">
+      <Poster name="santaclara" />
+      <div class="card">
+        <h2>Santa Clara</h2>
+        <p>Computer science and engineering, class of 2024. I ran the ACM chapter, helped lead Engineers Without Borders and built a lot of things.</p>
+        <p class="go"><a href="/projects/">All projects</a> <a href="/classes/">All classes</a></p>
+      </div>
     </div>
+    <Shelf title="Projects I built there" items={['classes/newcomer', 'projects/jetstream', 'projects/scu-schedule', 'projects/voluntarius', 'projects/puzzle-hack', 'projects/spotlight', 'projects/inrix-hack-21', 'classes/robotics', 'classes/mechatronics']} />
+    <Shelf title="Clubs" items={['leadership/acm', 'leadership/ewb']} />
   </section>
 
-  <section id="now" class="stop">
-    <Poster name="now" />
-    <div class="card">
-      <h2>ElevenLabs</h2>
-      <p>Since January 2026 I’ve been a software engineer on the Workspaces team.</p>
-      <p class="go"><a href="/professional/">All my work</a></p>
+  <section id="colorado" class="era">
+    <div class="stop">
+      <Poster name="colorado" />
+      <div class="card">
+        <h2>Colorado</h2>
+        <p>I’m from Boulder. I built robots and apps at Monarch High School and interned at Lockheed Martin.</p>
+      </div>
     </div>
+    <Shelf title="Where it started" items={['professional/lockheed', 'leadership/monarch-robotics', 'projects/monarch-deca', 'projects/bell-schedule']} />
   </section>
 
-  <section id="offclock" class="stop">
-    <Poster name="offclock" />
+  <section id="offclock" class="era">
+    <div class="stop">
+      <Poster name="offclock" />
     <div class="card">
       <h2>Off the clock</h2>
       <p>Formula 1 and aviation. If it’s very fast or it flies, I want to hear about it.</p>
@@ -68,11 +81,12 @@ const stops = [
         <a href="https://www.linkedin.com/in/jordanmosakowski/" rel="me noopener">LinkedIn</a>
       </p>
     </div>
+    </div>
   </section>
 
   <script>
     const route = document.querySelector<HTMLElement>('.route')!;
-    const stops = [...document.querySelectorAll<HTMLElement>('.stop')];
+    const stops = [...document.querySelectorAll<HTMLElement>('.era')];
     const links = [...route.querySelectorAll('a')];
     // The little plane flies down the route as you scroll.
     function fly() {
