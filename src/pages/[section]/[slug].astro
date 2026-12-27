@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { sections, entries, type Section } from '../../lib/sections';
+import Scene from '../../components/Scene.astro';
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const section of Object.keys(sections) as Section[]) {
+    for (const item of await entries(section)) {
+      paths.push({ params: { section, slug: item.id }, props: { item } });
+    }
+  }
+  return paths;
+}
+const section = Astro.params.section as Section;
+const { item } = Astro.props;
+const { data } = item;
+const { Content } = await render(item);
+const files = `/${section}/${item.id}`;
+const looks = { professional: 'work', projects: 'gallery', leadership: 'album', classes: 'index' };
+const snapshots = section === 'leadership' || section === 'professional';
+---
+<Base title={data.title} description={data.summary} page={`${looks[section]} entry`}>
+  <article>
+    {section === 'professional' && <div class="banner"><Scene name={item.id} /></div>}
+    <header>
+      <h1>{data.title}</h1>
+      <p class="meta">{data.role && <span>{data.role}</span>}<span>{data.when}</span></p>
+      <p class="lede">{data.summary}</p>
+      {data.links.length > 0 && (
+        <ul class="links">
+          {data.links.map((l) => <li><a href={l.url} rel="noopener">{l.label}</a></li>)}
+        </ul>
+      )}
+    </header>
+    <div class="prose"><Content /></div>
+    <div class:list={['figures', { polaroids: snapshots }]}>
+      {data.images.map((img, i) => (
+        <div style={`--r:${[-2, 2, -1][i % 3]}deg`}>
+          <Image src={img.src} alt={img.alt} widths={[480, 800, 1200, 1600].filter((w) => w < img.src.width).concat(Math.min(img.src.width, 1600))} sizes="(min-width: 800px) 720px, 100vw" width={Math.min(img.src.width, 1600)} />
+        </div>
+      ))}
+    </div>
+    {data.videos.map((v) => (
+      <figure>
+        <video controls preload="metadata" src={`${files}/${v.file}`}></video>
+        <figcaption>{v.label}</figcaption>
+      </figure>
+    ))}
+    {data.document && (
+      <div class="document">
+        <iframe src={`${files}/${data.document.file}`} title={data.document.label} loading="lazy"></iframe>
+        <p><a href={`${files}/${data.document.file}`}>Open {data.document.label.toLowerCase()} (PDF)</a></p>
+      </div>
+    )}
+    <p class="back"><a href={`/${section}/`}>Back to {sections[section].heading.toLowerCase()}</a></p>
+  </article>
+</Base>

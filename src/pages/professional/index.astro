@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Scene from '../../components/Scene.astro';
+import { entries } from '../../lib/sections';
+const items = await entries('professional');
+---
+<Base title="Work" page="work">
+  <div class="split">
+    <div class="column">
+      <h1>Work</h1>
+      <p>I’m a software engineer on the Workspaces team at ElevenLabs. Before that I spent just over a year at Palantir as a forward deployed engineer with a public utilities customer, and interned at Amazon, INRIX and Lockheed Martin.</p>
+      <ul class="jobs">
+        {items.map(({ id, data }) => (
+          <li data-scene={id}>
+            <div class="postcard"><Scene name={id} /></div>
+            <p class="when">{data.when}</p>
+            <h2><a href={`/professional/${id}/`}>{data.title}</a></h2>
+            {data.role && <p class="role">{data.role}</p>}
+            <p>{data.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="easel" aria-hidden="true">
+      {items.map(({ id }, i) => <div data-for={id} class:list={{ on: i === 0 }}><Scene name={id} /></div>)}
+    </div>
+  </div>
+  <script>
+    const jobs = [...document.querySelectorAll<HTMLElement>('.jobs li')];
+    const art = [...document.querySelectorAll<HTMLElement>('.easel > div')];
+    const show = (id?: string) => art.forEach((a) => a.classList.toggle('on', a.dataset.for === id));
+    // The painting follows whichever job you point at, focus, or scroll to.
+    jobs.forEach((j) => ['pointerenter', 'focusin'].forEach((ev) => j.addEventListener(ev, () => show(j.dataset.scene))));
+    const seen = new IntersectionObserver((all) => all.forEach((e) => e.isIntersecting && show((e.target as HTMLElement).dataset.scene)), { rootMargin: '-45% 0px -50% 0px' });
+    jobs.forEach((j) => seen.observe(j));
+  </script>
+</Base>

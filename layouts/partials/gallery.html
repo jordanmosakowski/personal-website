@@ -1,9 +1,0 @@
-
-{{- $tab := "professional" -}}
-<div class="centered gallery" data-currenttab="{{ $tab }}">
-    {{ range (where .Site.Pages "Params.featured" true).ByWeight  }}
-        {{ if .IsPage }}
-            {{ partial "featured" (dict "id" .File.ContentBaseName) }}
-        {{ end }}
-    {{ end }}
-</div>

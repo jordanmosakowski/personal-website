@@ -1,0 +1,107 @@
+---
+import '@fontsource-variable/big-shoulders';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Poster from '../components/Poster.astro';
+import Shelf from '../components/Shelf.astro';
+import profile from '../assets/profile.jpeg';
+
+// Newest first, so scrolling goes back in time.
+const stops = [
+  { id: 'now', code: 'NOW', label: 'ElevenLabs' },
+  { id: 'seattle', code: 'SEA', label: 'Seattle' },
+  { id: 'santaclara', code: 'SJC', label: 'Santa Clara' },
+  { id: 'colorado', code: 'DEN', label: 'Colorado' },
+  { id: 'offclock', code: 'OFF', label: 'Off the clock' },
+] as const;
+---
+<Base page="home">
+  <nav class="route" aria-label="Stops">
+    <svg class="jet" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 23c-1 0-1.6-1.4-1.6-3v-5L1 10V7.6l9.4 2.6V5L7.5 2.6V1L12 2.2 16.500 1v1.600L13.6 5v5.200L23 7.600V10l-9.400 5v5c0 1.600-.6 3-1.600 3z" />
+    </svg>
+    {stops.map((s) => <a href={`#${s.id}`} aria-label={s.label}>{s.code}</a>)}
+  </nav>
+
+  <section id="now" class="era">
+    <div class="stop">
+      <Poster name="now" />
+      <div class="card intro">
+        <Image class="face" src={profile} alt="" width={192} height={192} fit="cover" loading="eager" />
+        <h1>Jordan Mosakowski</h1>
+        <p>Software engineer on the Workspaces team at ElevenLabs since January 2026.</p>
+        <p>Scroll down to go back in time.</p>
+        <p class="go"><a href="/professional/elevenlabs/">ElevenLabs</a> <a href="/professional/">All my work</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="seattle" class="era">
+    <div class="stop">
+      <Poster name="seattle" />
+      <div class="card">
+        <h2>Seattle</h2>
+        <p>Palantir as a forward deployed engineer working with a public utilities customer, and before that internships at Amazon and INRIX.</p>
+      </div>
+      <Shelf title="From Seattle" items={['professional/palantir', 'professional/amazon', 'professional/inrix']} />
+    </div>
+  </section>
+
+  <section id="santaclara" class="era">
+    <div class="stop">
+      <Poster name="santaclara" />
+      <div class="card">
+        <h2>Santa Clara</h2>
+        <p>Computer science and engineering, class of 2024. I ran the ACM chapter, helped lead Engineers Without Borders and built a lot of things.</p>
+        <p class="go"><a href="/projects/">All projects</a> <a href="/classes/">All classes</a> <a href="/leadership/">All leadership</a></p>
+      </div>
+      <Shelf title="Projects and clubs from Santa Clara" items={['classes/newcomer', 'projects/jetstream', 'projects/scu-schedule', 'projects/voluntarius', 'projects/puzzle-hack', 'projects/spotlight', 'projects/inrix-hack-21', 'classes/robotics', 'classes/mechatronics', 'leadership/acm', 'leadership/ewb']} />
+    </div>
+  </section>
+
+  <section id="colorado" class="era">
+    <div class="stop">
+      <Poster name="colorado" />
+      <div class="card">
+        <h2>Colorado</h2>
+        <p>I’m from Boulder. I built robots and apps at Monarch High School and interned at Lockheed Martin.</p>
+      </div>
+      <Shelf title="Where it started" items={['professional/lockheed', 'leadership/monarch-robotics', 'projects/monarch-deca', 'projects/bell-schedule']} />
+    </div>
+  </section>
+
+  <section id="offclock" class="era">
+    <div class="stop">
+      <Poster name="offclock" />
+    <div class="card">
+      <h2>Off the clock</h2>
+      <p>Formula 1 and aviation. If it’s very fast or it flies, I want to hear about it.</p>
+      <p class="go">
+        <a href="mailto:jordanmosakowski@gmail.com">Email me</a>
+        <a href="https://github.com/jordanmosakowski" rel="me noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/jordanmosakowski/" rel="me noopener">LinkedIn</a>
+      </p>
+    </div>
+    </div>
+  </section>
+
+  <script>
+    const route = document.querySelector<HTMLElement>('.route')!;
+    const stops = [...document.querySelectorAll<HTMLElement>('.era')];
+    const links = [...route.querySelectorAll('a')];
+    // The little plane follows your scroll, facing the way you last moved.
+    let last = scrollY;
+    function fly() {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      route.style.setProperty('--at', String(max > 0 ? Math.min(1, scrollY / max) : 0));
+      let here = 0;
+      stops.forEach((s, i) => s.getBoundingClientRect().top < innerHeight / 2 && (here = i));
+      if (scrollY !== last) route.classList.toggle('up', scrollY < last);
+      last = scrollY;
+      links.forEach((a, i) => a.setAttribute('aria-current', String(i === here)));
+    }
+    addEventListener('scroll', fly, { passive: true });
+    addEventListener('resize', fly);
+    fly();
+  </script>
+</Base>

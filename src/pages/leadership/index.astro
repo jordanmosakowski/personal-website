@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { entries } from '../../lib/sections';
+const items = await entries('leadership');
+---
+<Base title="Clubs and leadership" page="album">
+  <h1>Clubs and leadership</h1>
+  {items.map(({ id, data }) => (
+    <section>
+      <div class="note">
+        <h2><a href={`/leadership/${id}/`}>{data.title}</a></h2>
+        <p class="role">{data.role}, {data.when}</p>
+        <p>{data.summary}</p>
+      </div>
+      <ul class="polaroids">
+        {data.images.map((img, i) => (
+          <li style={`--r:${[-4, 3, -2][i % 3]}deg`}>
+            <Image src={img.src} alt={img.alt} width={560} height={480} fit="cover" />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>
