@@ -85,6 +85,23 @@ footer { display: flex; gap: 1.5rem; padding: 3rem var(--gutter); }
   .shelf { padding: 1.5rem 1rem; }
 }
 
+/* A docked shelf sits in the poster's bottom right corner... */
+.shelf.dock { position: absolute; z-index: 1; right: 5.5rem; bottom: 0.75rem; width: min(52rem, calc(100% - 6.5rem)); padding: 0; }
+.dock ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding: 0.25rem 0.5rem 0.5rem 0.25rem; }
+.dock h4 { font-size: 1rem; margin-top: 0.6rem; }
+.dock p { font-size: 0.85rem; line-height: 1.4; margin-bottom: 0.75rem; }
+.dock p.when { font-size: 0.75rem; margin-bottom: 0.3rem; }
+
+/* ...and becomes a swipeable row along the bottom when space is tight. */
+@media (max-width: 68rem), (max-height: 42rem) {
+  .shelf.dock { left: 0.5rem; width: auto; }
+  .dock ul { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0.25rem; overscroll-behavior-x: contain; }
+  .dock li { flex: 0 0 min(15rem, 75%); min-width: 0; scroll-snap-align: start; }
+}
+@media (max-width: 45rem) {
+  .shelf.dock { position: static; order: 2; flex: none; min-width: 0; padding: 0.75rem 0.5rem; }
+}
+
 /* ---------- Work: serif column beside changing artwork ---------- */
 .work { font-family: var(--serif); background: #faf8f3; }
 .work .masthead, .work footer { font-family: var(--sans); }

@@ -8,8 +8,10 @@ interface Props {
   title: string;
   /** "section/id", newest first. */
   items: string[];
+  /** Sit inside the poster instead of under it. */
+  docked?: boolean;
 }
-const { title, items } = Astro.props;
+const { title, items, docked = false } = Astro.props;
 const flat = ['#c4512f', '#2c7c8c', '#f29c38', '#3f6b5c', '#2f4668'];
 const cards = await Promise.all(
   items.map(async (path) => {
@@ -21,8 +23,8 @@ const cards = await Promise.all(
 );
 let n = 0;
 ---
-<div class="shelf">
-  <h3>{title}</h3>
+<div class:list={['shelf', { dock: docked }]}>
+  <h3 class:list={{ sr: docked }}>{title}</h3>
   <ul>
     {cards.map(({ section, id, data }) => (
       <li>
