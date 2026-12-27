@@ -89,12 +89,15 @@ const stops = [
     const route = document.querySelector<HTMLElement>('.route')!;
     const stops = [...document.querySelectorAll<HTMLElement>('.era')];
     const links = [...route.querySelectorAll('a')];
-    // The little plane flies down the route as you scroll.
+    // The little plane follows your scroll, facing the way you last moved.
+    let last = scrollY;
     function fly() {
       const max = document.documentElement.scrollHeight - innerHeight;
       route.style.setProperty('--at', String(max > 0 ? Math.min(1, scrollY / max) : 0));
       let here = 0;
       stops.forEach((s, i) => s.getBoundingClientRect().top < innerHeight / 2 && (here = i));
+      if (scrollY !== last) route.classList.toggle('up', scrollY < last);
+      last = scrollY;
       links.forEach((a, i) => a.setAttribute('aria-current', String(i === here)));
     }
     addEventListener('scroll', fly, { passive: true });
