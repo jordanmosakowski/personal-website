@@ -40,13 +40,15 @@ footer { display: flex; gap: 1.5rem; padding: 3rem var(--gutter); }
 /* The runway shows progress on this page, so the scrollbars are hidden. */
 html:has(.home), .home .shelf ul { scrollbar-width: none; }
 html:has(.home)::-webkit-scrollbar, .home .shelf ul::-webkit-scrollbar { display: none; }
-.stop { position: relative; height: max(100svh, 49rem); margin: 0 0.75rem 0.75rem; border: 0.6rem solid #f4ead3; outline: 2px solid #22201c; outline-offset: -0.6rem; overflow: hidden; }
-.era { scroll-margin-top: 0.75rem; }
+/* One poster per screen: scrolling always lands on a single stop. */
+html:has(.home) { scroll-snap-type: y mandatory; }
+.era { height: 100svh; box-sizing: border-box; padding: 0.6rem 0.75rem; scroll-snap-align: start; scroll-snap-stop: always; }
+.stop { position: relative; height: 100%; box-sizing: border-box; border: 0.6rem solid #f4ead3; outline: 2px solid #22201c; outline-offset: -0.6rem; overflow: hidden; }
 .art { position: absolute; inset: 0; width: 100%; height: 100%; }
 .card { position: absolute; top: 2rem; left: 2rem; width: min(30rem, calc(100% - 4rem)); background: #f4ead3; border: 2px solid #22201c; box-shadow: 0.5rem 0.5rem 0 #22201c; padding: 1.25rem 1.5rem 0.5rem; }
-.card h1, .card h2 { font-family: 'Big Shoulders Variable', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; font-size: clamp(3.2rem, 8vw, 5.5rem); margin: 0 0 0.75rem; }
+.card h1, .card h2 { font-family: 'Big Shoulders Variable', sans-serif; font-weight: 900; text-transform: uppercase; letter-spacing: 0.01em; line-height: 0.88; font-size: clamp(2.4rem, min(8vw, 11svh), 5.5rem); margin: 0 0 0.75rem; }
 .face { width: 5rem; height: 5rem; border-radius: 50%; object-fit: cover; border: 2px solid #22201c; margin-bottom: 0.75rem; }
-.card.intro h1 { font-size: clamp(3rem, 7vw, 5rem); }
+.card.intro h1 { font-size: clamp(2.4rem, min(7vw, 11svh), 5rem); }
 .go { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .go a { border: 2px solid #22201c; padding: 0.25rem 0.8rem; text-decoration: none; font-weight: 650; }
 .go a:hover { background: #22201c; color: #f4ead3; }
@@ -61,7 +63,7 @@ html:has(.home)::-webkit-scrollbar, .home .shelf ul::-webkit-scrollbar { display
 .arrows[hidden] { display: none; }
 .arrows button { width: 2.5rem; height: 2.5rem; font-size: 1.2rem; background: #f4ead3; color: #22201c; border: 2px solid #22201c; box-shadow: 0.2rem 0.2rem 0 #22201c; cursor: pointer; }
 .arrows button:disabled { opacity: 0.45; cursor: default; }
-.thumb { aspect-ratio: 16 / 10; border-bottom: 2px solid #22201c; overflow: hidden; }
+.thumb { height: min(11rem, 22svh); border-bottom: 2px solid #22201c; overflow: hidden; }
 .thumb img, .thumb .scene { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .thumb span { display: flex; align-items: flex-end; height: 100%; padding: 0.6rem; background: var(--c); color: #fbf5e6; font: 900 1.7rem/0.9 'Big Shoulders Variable', sans-serif; text-transform: uppercase; }
 .shelf h4 { font-size: 1rem; line-height: 1.25; margin: 0.6rem 0.9rem 0.1rem; }
@@ -69,6 +71,7 @@ html:has(.home)::-webkit-scrollbar, .home .shelf ul::-webkit-scrollbar { display
 .shelf h4 a::after { content: ''; position: absolute; inset: 0; }
 .shelf p { margin: 0 0.9rem 0.75rem; font-size: 0.85rem; line-height: 1.4; }
 .shelf p.when { margin-bottom: 0.3rem; font-size: 0.75rem; color: #6a6459; }
+.shelf p:not(.when) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 
 .route { position: fixed; z-index: 6; right: 2.5rem; top: 50%; translate: 0 -50%; height: 20rem; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; font: 800 0.95rem 'Big Shoulders Variable', sans-serif; letter-spacing: 0.06em; }
 /* The runway: a strip of tarmac with a dashed centre line. */
@@ -81,26 +84,46 @@ html:has(.home)::-webkit-scrollbar, .home .shelf ul::-webkit-scrollbar { display
 .car { translate: 0 0; }
 @keyframes cruise { to { translate: -60px -14px; } }
 
-/* Narrow screens: the card sits in the sky and the artwork gets its own band below. */
+/* Sky colour behind each poster. */
 #colorado .stop { background: #8fc0c4; }
 #santaclara .stop { background: #e2703f; }
 #seattle .stop { background: #6fa9bf; }
 #now .stop { background: #1b2150; }
 #offclock .stop { background: #d8583a; }
-@media (max-width: 45rem) {
-  .stop { display: flex; flex-direction: column; justify-content: space-between; height: auto; min-height: max(100svh, 40rem); margin: 0 0.4rem 0.4rem; }
-  .card { position: relative; top: auto; left: auto; width: auto; margin: 0.75rem 1rem 0 0.75rem; z-index: 1; }
-  .art { position: static; order: 1; height: 20rem; flex: none; display: block; }
-  .route { display: none; }
-}
-
 /* Tighter screens: the row runs the full width along the bottom. */
 @media (max-width: 68rem), (max-height: 42rem) {
   .shelf { left: 0.5rem; width: auto; }
   .shelf li { flex-basis: min(15rem, 75%); }
 }
+/* Short screens: tighten the card and the row so a stop still fits. */
+@media (max-height: 46rem) {
+  .card { top: 1rem; left: 1rem; padding: 0.8rem 1.1rem 0; font-size: 0.95rem; }
+  .card p { margin: 0.5rem 0; }
+  .face { width: 3.5rem; height: 3.5rem; margin-bottom: 0.4rem; }
+  .thumb { height: 17svh; }
+  .shelf p:not(.when) { -webkit-line-clamp: 2; }
+  .arrows button { width: 2rem; height: 2rem; font-size: 1rem; }
+}
+/* Narrow screens: card, then artwork filling what is left, then the row. */
 @media (max-width: 45rem) {
-  .shelf { position: static; order: 2; flex: none; min-width: 0; padding: 0.75rem 0.5rem; }
+  .era { padding: 0.4rem; }
+  .stop { display: flex; flex-direction: column; }
+  .card { position: relative; top: auto; left: auto; width: auto; margin: 0.5rem 0.75rem 0 0.5rem; padding: 0.8rem 1rem 0; font-size: 0.95rem; z-index: 1; }
+  .card p { margin: 0.5rem 0; }
+  .art { position: static; order: 1; height: auto; min-height: 0; flex: 1 1 0; display: block; }
+  .shelf { position: static; order: 2; flex: none; min-width: 0; padding: 0.4rem 0.4rem 0; }
+  .thumb { height: 15svh; }
+  .shelf p:not(.when) { -webkit-line-clamp: 2; }
+  .route { display: none; }
+}
+@media (max-width: 45rem) and (max-height: 40rem) {
+  .shelf p:not(.when) { display: none; }
+  .face { display: none; }
+}
+/* Too short for one stop a screen (a phone on its side): scroll freely. */
+@media (max-height: 30rem) {
+  html:has(.home) { scroll-snap-type: none; }
+  .era { height: 42rem; }
 }
 
 /* ---------- Work: serif column beside changing artwork ---------- */
