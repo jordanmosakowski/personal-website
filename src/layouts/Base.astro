@@ -28,14 +28,16 @@ const icon = await getImage({ src: profile, width: 96, height: 96, fit: 'cover',
   </head>
   <body class={page}>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="masthead">
-      <a class="wordmark" href="/">Jordan Mosakowski</a>
-      <nav aria-label="Sections">
-        {Object.entries(sections).map(([key, s]) => (
-          <a href={`/${key}/`} aria-current={path.startsWith(`/${key}`) ? 'page' : undefined}>{s.label}</a>
-        ))}
-      </nav>
-    </header>
+    {page !== 'home' && (
+      <header class="masthead">
+        <a class="wordmark" href="/">Jordan Mosakowski</a>
+        <nav aria-label="Sections">
+          {Object.entries(sections).map(([key, s]) => (
+            <a href={`/${key}/`} aria-current={path.startsWith(`/${key}`) ? 'page' : undefined}>{s.label}</a>
+          ))}
+        </nav>
+      </header>
+    )}
     <main id="main"><slot /></main>
     {page !== 'home' && (
       <footer>
